@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+  mysql:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: url_shortener
+    ports:
+      - "3307:3306"
+
+  app:
+    image: url-shortener:1.0
+    ports:
+      - "9090:8082"
+    depends_on:
+      - mysql
